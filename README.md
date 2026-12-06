@@ -1,2 +1,11 @@
-# immune-cell-response-analysis
-Python and SQLite pipeline with an interactive dashboard for profiling immune cell populations, exploring clinical trial cohorts, and comparing cell frequencies between miraclib responders and non-responders in melanoma PBMC samples.
+Immune Cell Response Analysis
+
+From the repository root, run
+
+```
+make setup
+make pipeline
+make dashboard
+```
+
+Open http://localhost:8000 locally. In GitHub Codespaces, open port 8000 from the Ports tab.
