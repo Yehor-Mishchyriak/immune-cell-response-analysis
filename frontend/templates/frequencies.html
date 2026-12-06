@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Sample Frequencies</h1>
+<form method="get" action="{{ url_for('frequencies') }}">
+    <label for="q">Sample ID</label>
+    <input type="search" id="q" name="q" value="{{ q }}">
+    <button type="submit">Search</button>
+</form>
+
+{% if rows %}
+<p>Page {{ page }}</p>
+{% if page > 1 or has_next %}
+<nav aria-label="Frequency pages">
+    <ul>
+        {% if page > 1 %}
+        <li><a href="{{ url_for('frequencies', q=q, page=page - 1) }}">Previous</a></li>
+        {% endif %}
+        {% if has_next %}
+        <li><a href="{{ url_for('frequencies', q=q, page=page + 1) }}">Next</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+<div style="overflow-x: auto">
+    <table>
+        <thead>
+            <tr>
+                <th>Sample</th><th>Total count</th><th>Population</th><th>Count</th><th>Percentage</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row["sample"] }}</td>
+                <td>{{ row["total_count"] }}</td>
+                <td>{{ row["population"] }}</td>
+                <td>{{ row["count"] }}</td>
+                <td>{{ "%.2f%%"|format(row["percentage"]) if row["percentage"] is not none else "—" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% elif page > 1 %}
+<p>No samples on this page. <a href="{{ url_for('frequencies', q=q) }}">Return to the first page</a>.</p>
+{% else %}
+<p>No matching samples.</p>
+{% endif %}
+{% endblock %}

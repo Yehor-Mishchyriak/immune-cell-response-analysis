@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Treatment Response</h1>
+<p>Melanoma patients treated with miraclib, using PBMC samples. Each subject contributes the mean of their relative frequencies at times 0, 7, and 14.</p>
+
+{{ figure_html | safe }}
+
+<h2>Statistical comparison</h2>
+<p>Two-sided Welch t-tests compare subject means between responders and non-responders. Holm adjustment accounts for the five populations, with significance at 0.05. The tests measure association with response.</p>
+<div style="overflow-x: auto">
+    <table>
+        <thead>
+            <tr>
+                <th>Population</th><th>Responder mean (n)</th><th>Non-responder mean (n)</th>
+                <th>Difference (pp)</th><th>p-value</th><th>Holm-adjusted p</th><th>Significant</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in results %}
+            <tr>
+                <td>{{ row.population }}</td>
+                <td>{{ "%.2f%%"|format(row.mean_yes) }} ({{ row.n_yes }})</td>
+                <td>{{ "%.2f%%"|format(row.mean_no) }} ({{ row.n_no }})</td>
+                <td>{{ "%+.2f"|format(row.difference) }}</td>
+                <td>{{ "%.3g"|format(row.p_value) }}</td>
+                <td>{{ "%.3g"|format(row.adjusted_p) }}</td>
+                <td>{{ "Yes" if row.significant else "No" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<p>Differences subtract the non-responder mean from the responder mean and are shown in percentage points.</p>
+{% endblock %}

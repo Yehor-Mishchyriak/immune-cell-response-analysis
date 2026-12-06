@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Baseline Samples</h1>
+
+<h2>Average B-cell count</h2>
+<p>
+    {% if b_cell_mean is not none %}
+    <strong>{{ "%.2f"|format(b_cell_mean) }}</strong> across {{ b_cell_n }} samples.
+    {% else %}
+    No samples match this cohort.
+    {% endif %}
+    This cohort includes male melanoma responders at time 0 across all sample types and treatments.
+</p>
+
+<h2>Miraclib PBMC cohort</h2>
+<p>{{ samples|length }} melanoma PBMC samples at time 0 from patients treated with miraclib.</p>
+<table>
+    <thead><tr><th>Measure</th><th>Group</th><th>Count</th></tr></thead>
+    <tbody>
+        {% for measure, groups in [
+            ("Samples by project", by_project),
+            ("Subjects by response", by_response),
+            ("Subjects by sex", by_sex),
+        ] %}
+            {% for group in groups %}
+            <tr>
+                <td>{{ measure }}</td><td>{{ group["label"] }}</td><td>{{ group["count"] }}</td>
+            </tr>
+            {% endfor %}
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Matching samples</h3>
+<div style="overflow-x: auto">
+    <table>
+        <thead>
+            <tr><th>Sample</th><th>Subject</th><th>Project</th><th>Response</th><th>Sex</th></tr>
+        </thead>
+        <tbody>
+            {% for row in samples %}
+            <tr>
+                <td>{{ row["sample"] }}</td>
+                <td>{{ row["subject"] }}</td>
+                <td>{{ row["project"] }}</td>
+                <td>{{ row["response"] }}</td>
+                <td>{{ row["sex"] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">No samples match this cohort.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
