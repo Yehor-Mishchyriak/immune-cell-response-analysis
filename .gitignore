@@ -226,3 +226,4 @@ __marimo__/
 untracked/
 untracked/*
 cell-count.db
+.DS_Store
